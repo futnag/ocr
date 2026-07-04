@@ -1,0 +1,35 @@
+[project]
+name = "ocr-tool"
+version = "0.1.0"
+description = "縦書き日本語OCR CLI（manga-ocr・列単位認識・挿絵/Markdown対応）"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "manga-ocr>=0.1.11",
+    "opencv-python>=4.9",
+    "pillow>=10.0",
+    "numpy>=1.26",
+    "torch>=2.6",
+    "torchvision>=0.21",
+]
+
+[project.scripts]
+ocr-tool = "ocr_tool.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ocr_tool"]
+
+# torch / torchvision は CUDA 12.6 ビルドを PyTorch の専用インデックスから取る。
+# CPUのみの環境に切り替える場合は url を https://download.pytorch.org/whl/cpu に変更。
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
